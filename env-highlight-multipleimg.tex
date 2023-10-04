@@ -1,0 +1,321 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+
+\usepackage{listings}
+\usepackage[svgnames]{xcolor}
+
+% Configuração do ambiente listings
+\lstdefinestyle{mystyle}{
+  basicstyle=\ttfamily,
+  language=[LaTeX]TeX,
+  breaklines=true,
+  columns=fullflexible,
+  frame=none,%L,%none,%single
+  numbers=none, 
+  backgroundcolor=\color{gray!10},
+  %numbers=left,
+  %numberstyle=\tiny,
+  keywordstyle=\color{green!50!black},
+  commentstyle=\color{magenta}, 
+  %stringstyle=\color{orange},
+  %identifierstyle=\color{blue},
+  %xleftmargin=2ex,
+  %xrightmargin=2ex,
+  classoffset=1,
+  morekeywords={NewEnvBoxMultipleImgGlobal,DefCtxVar,SetLenCtxVar},
+  keywordstyle=\color{red!50!black},
+  classoffset=2,
+  morekeywords={lipsum,tcblistof,ding},
+  keywordstyle=\color{blue!50!black},
+  classoffset=0,
+}
+
+
+\usepackage{env-highlight-multipleimg}
+\usepackage{lipsum}
+\usepackage{comment}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{mdframed}
+\usepackage{wrapfig}
+
+%opening
+\title{env-highlight-multipleimg package}
+\author{Fernando Pujaico Rivera}
+
+\NewEnvBoxMultipleImgGlobal{equation-multipleimg}
+
+
+\NewEnvBoxMultipleImgGlobal[
+BackColor=green!5!white,
+FrameColor=blue!15!white,
+ThicknessLength=1pt,
+LeftSkipLength=2cm,
+RightSkipLength=0cm,
+ArcLength=0pt,
+ImageObjectSouthWest={\includegraphics[width=8mm]{image.png}},
+ImageObjectSouthWestXLength=0pt,
+ImageObjectSouthWestYLength=0pt,
+ImageObjectNorthWest={\includegraphics[width=8mm]{image.png}},
+ImageObjectNorthWestXLength=0pt,
+ImageObjectNorthWestYLength=0pt,
+ImageObjectSouthEast={\includegraphics[width=8mm]{image.png}},
+ImageObjectSouthEastXLength=0pt,
+ImageObjectSouthEastYLength=0pt,
+ImageObjectNorthEast={\includegraphics[width=8mm]{image.png}},
+ImageObjectNorthEastXLength=0pt,
+ImageObjectNorthEastYLength=0pt,
+ImageObjectSouth={\includegraphics[width=8mm]{image.png}},
+ImageObjectSouthXLength=0pt,
+ImageObjectSouthYLength=0pt,
+ImageObjectNorth={\includegraphics[width=8mm]{image.png}},
+ImageObjectNorthXLength=0pt,
+ImageObjectNorthYLength=0pt,
+ImageObjectEast={\includegraphics[width=8mm]{image.png}},
+ImageObjectEastXLength=0pt,
+ImageObjectEastYLength=0pt,
+ImageObjectWest={\includegraphics[width=8mm]{image.png}},
+ImageObjectWestXLength=0pt,
+ImageObjectWestYLength=0pt,
+BeforeSpaceLength=4pt,
+AfterSpaceLength=4pt,
+QedSymbol={\hfill{QED}},
+ShadowColor=gray,
+LeftPaddingLength=5ex,
+RightPaddingLength=5ex,
+TopPaddingLength=5ex,
+BottomPaddingLength=5ex,
+Breakable=true
+]{highlight-multipleimg}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Creates a equation-multipleimg environment
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Install package}\label{sec:install}
+Put the env-highlight-multipleimg.sty file in any of these locations
+\begin{itemize}
+\item Put the \texttt{env-highlight-multipleimg.sty} file in the same path of main tex file, or.
+\item Execute the commmand:
+\begin{lstlisting}[style=mystyle]
+kpsewhich -var-value=TEXMFHOME
+\end{lstlisting}
+and this returns the path of local tex files. By example, if returns 
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf
+\end{lstlisting}
+then, put the \texttt{env-highlight-multipleimg.sty} file in the directory.
+\begin{lstlisting}[style=mystyle]
+/home/username/texmf/tex/latex/env-highlight-multipleimg/env-highlight-multipleimg.sty
+\end{lstlisting}
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Install and compile when we use a custom path}
+If we put the \texttt{env-highlight-multipleimg.sty} style file in the path \texttt{/path/of/styles}.
+Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the 
+\verb|\usepackage{env-highlight| \verb|-multipleimg}| code.
+\begin{lstlisting}[style=mystyle]
+export TEXINPUTS=/path/of/styles:$TEXINPUTS
+pdflatex maincode
+pdflatex maincode
+pdflatex maincode
+\end{lstlisting}
+The last commands are executed from the path of \texttt{maincode.tex} file.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Load the package}
+To load the package use the next command in the preamble of main tex document.
+\begin{lstlisting}[style=mystyle]
+\usepackage{env-highlight-multipleimg}
+\end{lstlisting}
+
+The command \texttt{usepackage} find the \texttt{env-highlight-multipleimg.sty} file 
+in the directories listed in the Section \ref{sec:install}.
+By other side, if we locate the \texttt{env-highlight-multipleimg.sty} file in
+\texttt{/some/path}, then we can load the package using the next command.
+\begin{lstlisting}[style=mystyle]
+\usepackage{/some/path/env-highlight-multipleimg}
+\end{lstlisting}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the package}
+They are shown some examples use of all macros in the package.
+All the code should setted before the \verb|\begin{document}|.
+
+
+The next code generates an enviroment called \texttt{equation-multipleimg}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxMultipleImgGlobal{equation-multipleimg}
+\end{lstlisting}
+
+%%
+
+The next code generates an enviroment called \texttt{highlight-multipleimg}.
+
+\begin{lstlisting}[style=mystyle]
+\NewEnvBoxMultipleImgGlobal[
+    BackColor=green!5!white,
+    FrameColor=blue!15!white,
+    ThicknessLength=1pt,
+    LeftSkipLength=2cm,
+    RightSkipLength=0cm,
+    ArcLength=0pt,
+    ImageObjectSouthWest={\includegraphics[width=8mm]{image.png}},
+    ImageObjectSouthWestXLength=0pt,
+    ImageObjectSouthWestYLength=0pt,
+    ImageObjectNorthWest={\includegraphics[width=8mm]{image.png}},
+    ImageObjectNorthWestXLength=0pt,
+    ImageObjectNorthWestYLength=0pt,
+    ImageObjectSouthEast={\includegraphics[width=8mm]{image.png}},
+    ImageObjectSouthEastXLength=0pt,
+    ImageObjectSouthEastYLength=0pt,
+    ImageObjectNorthEast={\includegraphics[width=8mm]{image.png}},
+    ImageObjectNorthEastXLength=0pt,
+    ImageObjectNorthEastYLength=0pt,
+    ImageObjectSouth={\includegraphics[width=8mm]{image.png}},
+    ImageObjectSouthXLength=0pt,
+    ImageObjectSouthYLength=0pt,
+    ImageObjectNorth={\includegraphics[width=8mm]{image.png}},
+    ImageObjectNorthXLength=0pt,
+    ImageObjectNorthYLength=0pt,
+    ImageObjectEast={\includegraphics[width=8mm]{image.png}},
+    ImageObjectEastXLength=0pt,
+    ImageObjectEastYLength=0pt,
+    ImageObjectWest={\includegraphics[width=8mm]{image.png}},
+    ImageObjectWestXLength=0pt,
+    ImageObjectWestYLength=0pt,
+    BeforeSpaceLength=4pt,
+    AfterSpaceLength=4pt,
+    QedSymbol={\hfill{QED}},
+    ShadowColor=gray,
+    LeftPaddingLength=3ex,
+    RightPaddingLength=3ex,
+    TopPaddingLength=32ex,
+    BottomPaddingLength=3ex,
+    Breakable=true
+]{highlight-multipleimg}
+\end{lstlisting}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using created enviroment}
+Some examples will be presented in this section.
+
+%
+
+The next code shows the use of \texttt{equation-multipleimg} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{equation-multipleimg}
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-multipleimg}
+\end{lstlisting}
+
+\begin{equation-multipleimg}
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-multipleimg}
+
+%
+
+
+The next code shows the use of \texttt{highlight-multipleimg} enviroment.
+\begin{lstlisting}[style=mystyle]
+\begin{highlight-multipleimg}
+\lipsum[1][1-7]
+\end{highlight-multipleimg}
+\end{lstlisting}
+
+\begin{highlight-multipleimg}
+\lipsum[1][1-7]
+\end{highlight-multipleimg}
+
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using the tcolorbox paramenters in the created enviroment}
+Some examples of how to use the tcolorbox paramenters will be presented in this section.
+
+The next code shows the use of \texttt{equation-multipleimg} enviroment with different 
+\texttt{title} and \texttt{colback}.
+\begin{lstlisting}[style=mystyle]
+\begin{equation-multipleimg}[colback=gray!10,title=My title]
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-multipleimg}
+\end{lstlisting}
+
+\begin{equation-multipleimg}[colback=gray!10,title=My title]
+\begin{equation}
+e^{-\frac{x^2}{2}}+ln(x)
+\end{equation}
+\end{equation-multipleimg}
+
+%
+
+
+The next code shows the use of \texttt{highlight-multipleimg} enviroment with different \texttt{after upper}.
+\begin{lstlisting}[style=mystyle]
+\begin{highlight-multipleimg}[after upper=\hfill\textbf{Author name}]
+\lipsum[1][1-7]
+\end{highlight-multipleimg}
+\end{lstlisting}
+
+\begin{highlight-multipleimg}[after upper=\hfill\textbf{Author name}]
+\lipsum[1][1-7]
+\end{highlight-multipleimg}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using an environment inside a wrapfigure}
+Some examples of \texttt{env-highlight-multipleimg} inside a wrapfigure will be presented in this section.
+The code presented in this section need use the next package:
+\begin{lstlisting}[style=mystyle]
+\usepackage{wrapfig}
+\end{lstlisting}
+
+The next code shows the use of \texttt{highlight-multipleimg} 
+environment inside a \texttt{wrapfigure}.
+Additionally, the \texttt{highlight-multipleimg} 
+environment was configured as not breakable.
+
+\begin{lstlisting}[style=mystyle]
+\DefCtxVar{highlight-multipleimg}{Breakable}{false}
+\SetLenCtxVar{highlight-multipleimg}{BeforeSpaceLength}{-1ex}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{highlight-multipleimg}
+\lipsum[1][1-3]
+\end{highlight-multipleimg}
+\end{wrapfigure}
+The text, that ...
+\end{lstlisting}
+
+\DefCtxVar{highlight-multipleimg}{Breakable}{false}
+\SetLenCtxVar{highlight-multipleimg}{BeforeSpaceLength}{-1ex}
+
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{highlight-multipleimg}
+\lipsum[1][1-3]
+\end{highlight-multipleimg}
+\end{wrapfigure}
+The text, that wrap the highlight, was created with \verb|\lipsum[1]|: \lipsum[1]
+
+
+\end{document}
