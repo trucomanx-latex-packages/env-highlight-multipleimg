@@ -75,6 +75,7 @@
 
 \newcommand{\NewEnvBoxMultipleImgGlobal}[2][,]
 {
+\DefLenCtxVar{#2}{GradeLength}
 \DefLenCtxVar{#2}{LeftSkipLength}
 \DefLenCtxVar{#2}{RightSkipLength}
 \DefLenCtxVar{#2}{ThicknessLength}
@@ -108,7 +109,7 @@
 
 
 
-
+\define@key{NewEnvBoxMultipleImgGlobalKeys}{GradeColor}{\DefCtxVar{#2}{GradeColor}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{Breakable}{\DefCtxVar{#2}{Breakable}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{BackColor}{\DefCtxVar{#2}{BackColor}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{FrameColor}{\DefCtxVar{#2}{FrameColor}{##1}}
@@ -143,6 +144,7 @@
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{ImageObjectWestXLength}{\SetLenCtxVar{#2}{ImageObjectWestXLength}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{ImageObjectWestYLength}{\SetLenCtxVar{#2}{ImageObjectWestYLength}{##1}}
 %
+\define@key{NewEnvBoxMultipleImgGlobalKeys}{GradeLength}{\SetLenCtxVar{#2}{GradeLength}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{LeftSkipLength}{\SetLenCtxVar{#2}{LeftSkipLength}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{RightSkipLength}{\SetLenCtxVar{#2}{RightSkipLength}{##1}}
 \define@key{NewEnvBoxMultipleImgGlobalKeys}{ThicknessLength}{\SetLenCtxVar{#2}{ThicknessLength}{##1}}
@@ -163,6 +165,8 @@ ThicknessLength=1pt,
 LeftSkipLength=0pt,
 RightSkipLength=0pt,
 ArcLength=0mm,
+GradeColor=gray!25,
+GradeLength=5mm,
 ImageObjectSouthWest={\pgfornament[color=BlanchedAlmond!50!black,symmetry=h,width=0.05\linewidth]{37}},
 ImageObjectSouthWestXLength=0pt,
 ImageObjectSouthWestYLength=0pt,
@@ -231,6 +235,14 @@ Breakable=true
   width    = \linewidth,
   left skip= \DatCtxVar{#2}{LeftSkipLength},
   right skip= \DatCtxVar{#2}{RightSkipLength},
+  underlay={%
+    \begin{tcbclipinterior}%
+    \draw[  help lines, 
+            step=\DatCtxVar{#2}{GradeLength},
+            \DatCtxVar{#2}{GradeColor}, 
+            shift={(interior.north west)}] (interior.south west) grid (interior.north east);
+    \end{tcbclipinterior}%
+  },
   %
   underlay={%
         % south west
